@@ -13,6 +13,8 @@ Repository: https://github.com/Gyeometry/Craftax-Resource-Aware-Skill
 
 미제출 원고 전문, 전체 내부 연구일지, 원래 전체 학습 데이터, Optimizer State, 개인 경로 및 비밀키는 포함하지 않는다.
 
+실행 중 설비 복구 평가 코드, 비교 자료와 그림의 재현은 [별도 실행 안내](EXECUTION_RECOVERY.md)에 있다.
+
 ## 라이선스
 
 프로젝트 자체 구현 코드와 권리를 보유한 수정분은 [PolyForm Noncommercial 1.0.0](../LICENSE) 적용 대상이다. 상업적 이용에는 별도 허락이 필요하다.

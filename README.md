@@ -6,11 +6,11 @@
 
 **한밭대학교 · 사물인터넷 프로젝트 2 · LINKLAB (오전반 12팀)**
 
-| 학번 | 이름 | GitHub |
-|---|---|---|
-| 20222018 | 김겸 | [Gyeometry](https://github.com/Gyeometry) |
-| 20221987 | 문형준 | [munh36369-ship-it](https://github.com/munh36369-ship-it/munh36369-ship-it) |
-| 20222049 | 채민기 | [chaemingi29-a11y](https://github.com/chaemingi29-a11y) |
+| 이름 | GitHub |
+|---|---|
+| 김겸 | [Gyeometry](https://github.com/Gyeometry) |
+| 문형준 | [munh36369-ship-it](https://github.com/munh36369-ship-it/munh36369-ship-it) |
+| 채민기 | [chaemingi29-a11y](https://github.com/chaemingi29-a11y) |
 
 ---
 
@@ -29,6 +29,12 @@
 > 제3자 코드는 각 원본 라이선스를 따르며, 학습된 모델은 별도로 명시된 이용 조건을 따른다. 논문 게재 승인 후에는 자체 코드와 모델의 공개 라이선스를 확대할 예정이다.
 
 ---
+
+## 실행 중 설비 복구 추가 실험
+
+새 개발 월드의 512개 대응 게임에서 기존 AUTO와 설비 복구 조건을 비교했다. 같은 159회 호출에서 상태 구성 완료는 **127→145회**, 호출당 완료율은 **79.87%→91.19%**였다. 복구를 포함한 외부 개입 행동은 **752→578회**로 23.1% 줄었다. 평균 Raw Return은 **14.35781→14.39297**이었다.
+
+[재현 명령과 A/B/C 결과](docs/EXECUTION_RECOVERY.md) · [전체 원자료 CSV](experiments/execution_recovery/episodes.csv) · [대응 궤적 그림](assets/execution_recovery_paired_trajectories.png)
 
 ## 1. 선정 논문 및 원본 저장소
 

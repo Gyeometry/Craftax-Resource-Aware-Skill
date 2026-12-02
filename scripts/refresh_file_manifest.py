@@ -23,9 +23,16 @@ for rel in [
 ]:
     paths.add(rel)
 
+followup = ROOT / "FOLLOWUP_MANIFEST_SHA256.json"
+if followup.is_file():
+    paths.update(json.loads(followup.read_text(encoding="utf-8")))
+    paths.update({"FOLLOWUP_MANIFEST_SHA256.json", "docs/EXECUTION_RECOVERY.md",
+                  "assets/execution_recovery_overview.png", "assets/execution_recovery_paired_trajectories.png"})
+
 source = []
 for path in sorted(set(ROOT.glob("*.py")) | set(ROOT.glob("scripts/*.py")) |
-                   set(ROOT.glob("src/*.py")) | set(ROOT.glob("vendor/**/*.py"))):
+                   set(ROOT.glob("src/*.py")) | set(ROOT.glob("vendor/**/*.py")) |
+                   set(ROOT.glob("experiments/execution_recovery*/*.py"))):
     rel = path.relative_to(ROOT).as_posix()
     if rel.startswith("vendor/"):
         origin = "third-party upstream"
@@ -41,7 +48,7 @@ for path in sorted(set(ROOT.glob("*.py")) | set(ROOT.glob("scripts/*.py")) |
 inventory = ROOT / "docs/SOURCE_LICENSE_INVENTORY.csv"
 inventory.parent.mkdir(parents=True, exist_ok=True)
 with inventory.open("w", encoding="utf-8", newline="") as f:
-    writer = csv.writer(f)
+    writer = csv.writer(f, lineterminator="\n")
     writer.writerow(["file", "sha256", "origin", "applicable_license"])
     writer.writerows(source)
 

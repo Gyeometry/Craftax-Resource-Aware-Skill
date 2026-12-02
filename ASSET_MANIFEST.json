@@ -1431,23 +1431,23 @@
   },
   {
     "path": "src/execution.py",
-    "bytes": 4292,
-    "sha256": "ca5a554234b947dc56b4be6b972d5ba460d850c6717c9c1a6385f0588f801166"
+    "bytes": 4223,
+    "sha256": "f33bd68ab3ebc18f77b6721de7ab258065698207068625d20b0212c97c7c927e"
   },
   {
     "path": "src/gated_execution.py",
-    "bytes": 4056,
-    "sha256": "45d9eaf8b1667db7563e1d225506fdeaf06d7e8e29d698d801ef944ddfa84e8d"
+    "bytes": 3988,
+    "sha256": "bad3dd87e597611a203309d5142db8c7987ea624166827d97b04a4dcdcefa012"
   },
   {
     "path": "src/goal_formula_spec.json",
-    "bytes": 26687,
-    "sha256": "d41d799c51db82e371777765a7a5a55386602b88630449a5ff57e7b8fda0de18"
+    "bytes": 25910,
+    "sha256": "9cfbe4259c0c6893083ff3d47c5448488c0129485633db6c6425ca07e4376a37"
   },
   {
     "path": "src/head.py",
-    "bytes": 888,
-    "sha256": "03857e7ae6cc41ad9f29338bb4eaae82d66c281a161acdd4fc94b4e994df2334"
+    "bytes": 872,
+    "sha256": "28641d2241d1ad89fc0dcd99cbea9d1896f26c41ca32ab9e4ce5900e6543cf7d"
   },
   {
     "path": "src/instrumented_logic.py",
@@ -1456,8 +1456,8 @@
   },
   {
     "path": "src/learned_resource_model.json",
-    "bytes": 960,
-    "sha256": "482736f782e236ea55eed7cd25ac043d722516fda8fd12cdd2ea3ab9fa8062b2"
+    "bytes": 902,
+    "sha256": "fa9ae0d308443217ae70663c7eaff7d085ce33c84684d2eb771b00824be6369a"
   },
   {
     "path": "src/masks.py",
@@ -1466,8 +1466,8 @@
   },
   {
     "path": "src/network.py",
-    "bytes": 2538,
-    "sha256": "b0e6bd666ee6cb77b00a826dfc6065123246f80fc1be6fb7bac27aafee1a2711"
+    "bytes": 2486,
+    "sha256": "03aa6fbe9920ffc5b0984e38d469f90bf04ee0464145eb062b18da390baa9bf2"
   },
   {
     "path": "src/planner.py",
@@ -1476,8 +1476,8 @@
   },
   {
     "path": "src/runtime.py",
-    "bytes": 4695,
-    "sha256": "b7154fa416109aa435e61db5d646c06b30ce0f949b90d621124d99617f52e9b0"
+    "bytes": 4600,
+    "sha256": "7c2ce0c7d48c85e5bd42b4cf58f33b22c3e4b4d081064fa7b8cc5bc1004d0b8a"
   },
   {
     "path": "src/skill.py",
@@ -1486,22 +1486,32 @@
   },
   {
     "path": "configs/phase55.json",
-    "bytes": 699,
-    "sha256": "ca9239adee83fc87a96ca5bf5def332f7d1e004bc54f65f92ffcecfc4ed0767a"
+    "bytes": 649,
+    "sha256": "340e8f762b89b41a0a8ac4f59bfc304592ab35087efeb55046eb258d0da0dd70"
   },
   {
     "path": "configs/phase56.json",
-    "bytes": 678,
-    "sha256": "b9f186113a8f012d8ebd70821041ff447afc2b51f0231934a1c320b87537d8b6"
+    "bytes": 630,
+    "sha256": "4ca35e8a9795f8a2af82a1da1ccc7178b326188d8429e1ae6b83745b787302b0"
   },
   {
     "path": "reference/phase55_episodes.csv",
-    "bytes": 7966012,
-    "sha256": "d69cf909360c053c799b6fbaa8ae267d20f2932ddcc6e21cded01883402826c8"
+    "bytes": 7933243,
+    "sha256": "bd5ae37ffec40e768edee434c42c496182ae62793c4d1ed828b95d6c9499a8d2"
   },
   {
     "path": "reference/phase56_episodes.csv",
-    "bytes": 1495970,
-    "sha256": "7f235b36090702dea5f67e9f98134b3adb5fdf0afc404a39391b10af1b978c45"
+    "bytes": 1489825,
+    "sha256": "090269d79825650abebaa43ac0574e34a0024211d284c2d6e71e1fc39fb1af02"
+  },
+  {
+    "path": "assets/execution_recovery_overview.png",
+    "bytes": 164924,
+    "sha256": "6627c3861c4e76499c4d7e9f1b1680c5758ddbf2da846bd628b950cbb7d77050"
+  },
+  {
+    "path": "assets/execution_recovery_paired_trajectories.png",
+    "bytes": 264270,
+    "sha256": "7d4e6c01a52f75670c9d5f1f45d805a606aebc8d6a2ea373c186fc9072ace4e5"
   }
 ]

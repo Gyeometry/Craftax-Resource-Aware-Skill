@@ -14,3 +14,5 @@ Thumbs.db
 .vscode/
 paper_drafts/
 private_notes/
+experiments/team_quick_*/
+experiments/team_full_*/

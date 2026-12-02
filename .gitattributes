@@ -6,3 +6,11 @@
 *.msgpack binary
 *.png binary
 *.npz binary
+/vendor/Craftax/.pre-commit-config.yaml text eol=lf
+/vendor/Craftax/LICENSE text eol=lf
+/vendor/Craftax/pyproject.toml text eol=lf
+/vendor/Craftax_Baselines/.pre-commit-config.yaml text eol=lf
+/vendor/Craftax_Baselines/LICENSE text eol=lf
+/vendor/Craftax_Baselines/requirements.txt text eol=lf
+/requirements-repro.txt text eol=lf
+/requirements-followup.lock text eol=lf
