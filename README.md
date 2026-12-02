@@ -32,7 +32,7 @@
 
 ## 실행 중 설비 복구 추가 실험
 
-새 개발 월드의 512개 대응 게임에서 기존 AUTO와 설비 복구 조건을 비교했다. 같은 159회 호출에서 상태 구성 완료는 **127→145회**, 호출당 완료율은 **79.87%→91.19%**였다. 복구를 포함한 외부 개입 행동은 **752→578회**로 23.1% 줄었다. 평균 Raw Return은 **14.35781→14.39297(+0.03516)**이었고, 모델 단위 95% t 신뢰구간은 **[+0.01226, +0.05805]**였다. 16행동 한도 도달은 **23→5건**이었다. 이 후속 평가는 아래의 4,096게임 주 평가 및 1,024게임 AUTO 대조와 별도로 수행했다.
+새 개발 월드의 512개 대응 게임에서 기존 AUTO와 설비 복구 조건을 비교했다. 같은 159회 호출에서 상태 구성 완료는 **127→145회**, 호출당 완료율은 **79.87%→91.19%**였다. 복구를 포함한 외부 개입 행동은 **752→578회**로 23.1% 줄었다. 평균 Raw Return은 **14.35781→14.39297**이었다.
 
 [재현 명령과 A/B/C 결과](docs/EXECUTION_RECOVERY.md) · [전체 원자료 CSV](experiments/execution_recovery/episodes.csv) · [대응 궤적 그림](assets/execution_recovery_paired_trajectories.png)
 
@@ -86,7 +86,7 @@ Invalid Action Masking 자체는 기존에 공개된 기법이다. 본 프로젝
 
 ## 3. 제안 방법
 
-기본 방법은 **Frozen PPO-RNN, Learned State-Construction Skill, Resource-Aware Initiation**의 세 구성 요소로 이루어진다. 후속 실험에서는 **실행 중 설비 복구**를 추가해 시작 이후의 상태 구성 실패를 따로 평가하였다.
+제안 방법은 **Frozen PPO-RNN, Learned State-Construction Skill, Resource-Aware Initiation**의 세 구성 요소로 이루어진다.
 
 ### 3.1 Frozen PPO-RNN
 
@@ -116,7 +116,7 @@ Skill은 상태 구성에 필요한 이동·접근·설치 등의 행동을 수�
 
 Skill의 역할은 **최종 도구 제작이 아니라 제작 가능한 상태를 준비하는 것**이다.
 
-기존 AUTO와 설비 복구만 추가한 조건에서는 최종 철 도구 제작 행동을 기존 PPO-RNN이 선택한다. 전체 복구 조건에는 별도의 후속 도구 제작 지원이 포함된다.
+최종 철 도구 제작 행동은 기존 PPO-RNN이 선택한다.
 
 ### 3.3 Resource-Aware Initiation
 
@@ -148,16 +148,14 @@ flowchart LR
     S -->|개입 종료| P
     P --> A[환경 행동]
     S --> A
-    S -->|반복 실패와 실행 가능한 경로 확인| R[설비 복구]
-    R -->|16행동 예산 안에서 일부 행동 대체| A
     A --> O
 ```
 
 기본적으로 PPO-RNN이 게임을 진행하며, 시작 조건을 만족할 때만 Skill이 일시적으로 제어권을 가져간다.
 
-설비 복구 조건은 설치 실패나 왕복 이동이 반복될 때 공개 국소 관측에서 이동·회전·설비 설치 경로를 탐색한다. 경로가 남은 예산에 들어오면 Skill 행동 일부를 대체한다. 복구 행동도 같은 16행동에 포함된다. Skill 실행이 종료되면 기존 PPO-RNN이 다시 행동을 선택한다.
+Skill 실행이 종료되면 기존 PPO-RNN이 다시 행동을 선택한다.
 
-[상세 구조](docs/ARCHITECTURE.md) · [기존 흐름 그림](assets/architecture.png) · [설비 복구 포함 흐름 그림](assets/execution_recovery_overview.png)
+[상세 구조](docs/ARCHITECTURE.md) · [전체 흐름 그림](assets/architecture.png)
 
 ---
 
@@ -224,15 +222,13 @@ flowchart LR
 
 위의 주요 성능표는 직접 정의한 자원 인식형 시작 조건을 적용한 평가 결과다. 자동 도출 방식의 동작 일치는 별도 평가를 통해 검증하였다.
 
-저장된 Skill 실행 120건에서 설비 설치 비용의 추정 벡터와 관측된 자원별 누적 감소량은 59건에서 일치했다. 기존 작업대를 재사용해 상태 구성을 완료한 3건에 AUTO를 사후 적용한 결과, 목재 요건으로 2건을 보류했고 1건을 승인했다.
-
-[상세 결과 및 분석](docs/RESULTS.md) · [자원 조건 분석 원자료](experiments/execution_recovery/resource_gate_audit.csv)
+[상세 결과 및 분석](docs/RESULTS.md)
 
 ---
 
 ## 5. 설치 및 실행
 
-기존 평가 설치 안내는 **Python 3.12**와 CPU를 기준으로 한다. 후속 설비 복구 평가는 **Windows x64 CPU, Python 3.11.18, JAX·jaxlib 0.6.2**에서 별도의 의존성으로 재현하였다.
+Python **3.12**와 CPU 실행을 기준으로 한다.
 
 저장소에는 코드, 평가용 동결 체크포인트 및 필요한 Craftax 소스가 포함되어 있어, 원래 연구 폴더나 별도 모델 다운로드 없이 평가를 진행할 수 있다.
 
@@ -272,8 +268,6 @@ export JAX_DEFAULT_MATMUL_PRECISION=highest
 
 패키지 설치에는 인터넷 연결이 필요하다.
 
-설비 복구 평가는 [후속 평가 설치·실행 안내](docs/EXECUTION_RECOVERY.md)의 Python 3.11 환경에서 `python -B reproduce_followup.py quick` 또는 `python -B reproduce_followup.py full`을 실행한다. `quick`은 96게임, `full`은 A/B/C 총 1,536게임과 19개 분기를 재현한다. `comparison.json`에서 기준 에피소드와의 차이를 확인할 수 있다.
-
 ## 6. 직접 수행한 작업
 
 본 프로젝트에서는 공식 구현을 기반으로 다음 작업을 수행하였다.
@@ -285,7 +279,7 @@ export JAX_DEFAULT_MATMUL_PRECISION=highest
 5. **별도 Skill 학습:** Planner의 행동 시연을 이용한 CNN-GRU 기반 Behavior Cloning
 6. **선택적 Skill 실행기 구현:** PPO 가중치 동결, GRU 상태 연속 갱신, Skill 개입·종료·복귀 처리
 7. **자원 인식형 시작 조건 구현:** 최종 제작 자원과 설치 비용을 고려한 조건 및 자동 도출 방식 검증
-8. **비교 실험 수행:** 개입 방식과 시작 조건에 따른 비교, 설비 복구 단독 효과와 전체 복구의 결합 효과 검증
+8. **비교 실험 수행:** 개입 방식 및 시작 조건에 따른 성능 비교와 Ablation
 9. **결과 검증:** 동일 모델·월드·RNG 대응 평가, 행동 기록, 보상 및 GRU 상태 검증
 10. **재현 패키지 구성:** 평가 코드, 동결 모델, 의존성, 원본 CSV 및 검산 도구 정리
 
@@ -306,7 +300,7 @@ export JAX_DEFAULT_MATMUL_PRECISION=highest
 - 원본 에피소드별 평가 CSV
 - 평가 및 검산 스크립트
 
-기존 CPU 환경에서 체크포인트 역직렬화와 Forward 실행, 소규모 게임 평가 및 원본 결과의 대응 검증을 수행하였다. 후속 설비 복구는 Windows CPU에서 전체 1,536게임과 분기 스냅샷 19개를 재현하였으며, 새 Python 환경의 빠른 검증 96게임도 기준 CSV와 일치하였다.
+기존 CPU 환경에서 체크포인트 역직렬화와 Forward 실행, 소규모 게임 평가 및 원본 결과의 대응 검증을 수행하였다.
 
 다만 본 저장소는 모든 PPO 및 Skill을 처음부터 다시 학습하는 전체 학습 재현 패키지가 아니다.
 
@@ -331,9 +325,6 @@ Craftax-Resource-Aware-Skill/
 ├── run.py
 ├── compare.py
 ├── verify.py
-├── reproduce_followup.py   설비 복구 재현
-├── requirements-repro.txt  설비 복구 의존성
-├── requirements-followup.lock
 ├── requirements.txt
 ├── requirements-cpu.lock
 ├── src/                 모델·Mask·Planner·Skill·시작 조건
@@ -341,10 +332,9 @@ Craftax-Resource-Aware-Skill/
 ├── vendor/              공식 환경 및 기반 코드
 ├── configs/             평가 설정
 ├── reference/           에피소드별 원본 결과
-├── results/             기존 결과표 및 검산 자료
-├── experiments/         설비 복구 코드·결과·분기 스냅샷
+├── results/             결과표 및 검산 자료
 ├── docs/                연구 과정·구조·실행·결과·한계
-├── assets/              연구 구조도와 실제 대응 궤적
+├── assets/              연구 구조도
 ├── validation/          재현 검증 자료
 ├── LICENSES/            제3자 라이선스 전문
 └── scripts/             코드·링크·결과 검증 도구
